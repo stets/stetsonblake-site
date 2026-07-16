@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>/friends — Stetson Blake</title>
+<meta name="description" content="People and sites Stetson Blake actually reads and recommends. Part of the /friends directory: slashfriends.org">
+<meta property="og:title" content="/friends — Stetson Blake">
+<meta property="og:description" content="A blogroll revival. See slashfriends.org">
+<meta property="og:type" content="website">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="%23FAFAF8"/><text x="48" y="66" font-family="monospace" font-size="52" font-weight="700" text-anchor="middle" fill="%23181818">S</text></svg>'>
+<style>
+@font-face{font-family:'Archivo';src:url('../assets/fonts/archivo-var-latin.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('../assets/fonts/ibm-plex-mono-400-latin.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('../assets/fonts/ibm-plex-mono-600-latin.woff2') format('woff2');font-weight:600;font-display:swap}
+:root{
+  --bg:#FAFAF8; --ink:#181818; --sub:#6B6B64; --line:#E2E2DB; --accent:#4338CA;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --body:'Archivo','Helvetica Neue',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:1px}
+
+main{max-width:640px;margin:0 auto;padding:80px 28px 64px}
+
+.back{font-family:var(--mono);font-size:12px;color:var(--sub);text-decoration:none;display:inline-block;margin-bottom:26px}
+.back:hover{color:var(--accent)}
+
+.wordmark{font-size:20px;font-weight:700;letter-spacing:.01em;margin-bottom:10px}
+.lede{color:var(--sub);font-size:17px;max-width:46ch}
+.lede a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+
+.grouplab{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--sub);margin:52px 0 4px}
+
+.list{border-top:1px solid var(--line)}
+.row{display:flex;align-items:baseline;gap:16px;padding:16px 2px;border-bottom:1px solid var(--line);
+  text-decoration:none;color:inherit}
+.row .name{font-weight:600;font-size:16px;flex:none;width:150px}
+.row .desc{color:var(--sub);font-size:15px;flex:1;min-width:0}
+.row .go{color:var(--sub);font-family:var(--mono);font-size:13px;flex:none;transition:transform .12s ease,color .12s ease}
+.row:hover .name,.row:focus-visible .name{color:var(--accent)}
+.row:hover .go,.row:focus-visible .go{color:var(--accent);transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.row .go{transition:none}}
+
+.empty{color:var(--sub);font-size:14px;font-family:var(--mono);padding:20px 2px;border-bottom:1px solid var(--line)}
+
+footer{margin-top:56px;border-top:1px solid var(--line);padding-top:26px;color:var(--sub);font-size:13px}
+footer a{text-decoration:underline;text-underline-offset:2px}
+footer a:hover{color:var(--accent)}
+
+@media (max-width:480px){
+  .row{flex-wrap:wrap;gap:2px}
+  .row .name{width:100%}
+}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">← stetsonblake.com</a>
+  <h1 class="wordmark">/friends</h1>
+  <p class="lede">A blogroll revival — people and sites I actually read and trust, not a follower count. See <a href="https://slashfriends.org">slashfriends.org</a> for the idea.</p>
+
+  <p class="grouplab">People &amp; sites</p>
+  <div class="list">
+    <!--
+      Add real entries here, e.g.:
+      <a class="row" href="https://example.com"><span class="name">Name</span><span class="desc">Why you're on this list</span><span class="go">Visit →</span></a>
+    -->
+    <p class="empty">— list is empty, add a few friends here —</p>
+  </div>
+
+  <footer>© 2026 Stetson Blake · <a href="/">home</a></footer>
+</main>
+</body>
+</html>
