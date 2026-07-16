@@ -8,73 +8,106 @@
 <meta property="og:title" content="/friends — Stetson Blake">
 <meta property="og:description" content="A blogroll revival. See slashfriends.org">
 <meta property="og:type" content="website">
-<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="%23FAFAF8"/><text x="48" y="66" font-family="monospace" font-size="52" font-weight="700" text-anchor="middle" fill="%23181818">S</text></svg>'>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="%23DEDED7"/><g fill="none" stroke="%2314140F" stroke-width="2"><rect x="6" y="6" width="20" height="20"/><path d="M13 12L9 16L13 20M19 12L23 16L19 20"/></g></svg>'>
 <style>
-@font-face{font-family:'Archivo';src:url('../assets/fonts/archivo-var-latin.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Archivo Expanded';src:url('../assets/fonts/archivo-expanded-800-latin.woff2') format('woff2');font-weight:800;font-display:swap}
 @font-face{font-family:'IBM Plex Mono';src:url('../assets/fonts/ibm-plex-mono-400-latin.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'IBM Plex Mono';src:url('../assets/fonts/ibm-plex-mono-600-latin.woff2') format('woff2');font-weight:600;font-display:swap}
+
 :root{
-  --bg:#FAFAF8; --ink:#181818; --sub:#6B6B64; --line:#E2E2DB; --accent:#4338CA;
+  --bg:#DEDED7;
+  --ink:#14140F;
+  --dim:#6E6E66;
+  --accent:#4338CA;
+  --display:'Archivo Expanded','Helvetica Neue',Helvetica,Arial,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,monospace;
-  --body:'Archivo','Helvetica Neue',Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
-  -webkit-font-smoothing:antialiased}
-a{color:inherit}
+body{
+  font-family:var(--mono);background:var(--bg);color:var(--ink);
+  font-size:13px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(rgba(20,20,15,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(20,20,15,.045) 1px,transparent 1px);
+  background-size:24px 24px;
+  padding:16px;
+}
+a{color:inherit;text-decoration:none}
 ::selection{background:var(--accent);color:#fff}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+svg{display:block}
 
-main{max-width:640px;margin:0 auto;padding:80px 28px 64px}
+.box{max-width:960px;margin:0 auto;border:1px solid var(--ink)}
+.hair{border-top:1px solid var(--ink)}
 
-.back{font-family:var(--mono);font-size:12px;color:var(--sub);text-decoration:none;display:inline-block;margin-bottom:26px}
-.back:hover{color:var(--accent)}
+.top{display:flex;align-items:center;gap:12px;padding:8px 12px}
+.top .mk{width:16px;height:16px;flex:none}
+.top .code{font-size:10px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.top nav{margin-left:auto;display:flex;gap:20px;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.top nav a{color:var(--dim)}
+.top nav a:hover{color:var(--accent)}
 
-.wordmark{font-size:20px;font-weight:700;letter-spacing:.01em;margin-bottom:10px}
-.lede{color:var(--sub);font-size:17px;max-width:46ch}
+.head{padding:32px 20px 24px}
+h1{font-family:var(--display);font-weight:800;text-transform:uppercase;
+  font-size:clamp(32px,7vw,60px);line-height:.92;letter-spacing:-.01em}
+.cap{margin-top:14px;font-size:11px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.lede{margin-top:12px;font-family:var(--mono);font-size:13px;color:var(--dim);max-width:52ch}
 .lede a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
 
-.grouplab{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--sub);margin:52px 0 4px}
-
-.list{border-top:1px solid var(--line)}
-.row{display:flex;align-items:baseline;gap:16px;padding:16px 2px;border-bottom:1px solid var(--line);
+.list .row{display:flex;align-items:baseline;gap:16px;padding:14px 20px;border-top:1px solid var(--ink);
   text-decoration:none;color:inherit}
-.row .name{font-weight:600;font-size:16px;flex:none;width:150px}
-.row .desc{color:var(--sub);font-size:15px;flex:1;min-width:0}
-.row .go{color:var(--sub);font-family:var(--mono);font-size:13px;flex:none;transition:transform .12s ease,color .12s ease}
-.row:hover .name,.row:focus-visible .name{color:var(--accent)}
-.row:hover .go,.row:focus-visible .go{color:var(--accent);transform:translateX(3px)}
-@media (prefers-reduced-motion:reduce){.row .go{transition:none}}
-
-.empty{color:var(--sub);font-size:14px;font-family:var(--mono);padding:20px 2px;border-bottom:1px solid var(--line)}
-
-footer{margin-top:56px;border-top:1px solid var(--line);padding-top:26px;color:var(--sub);font-size:13px}
-footer a{text-decoration:underline;text-underline-offset:2px}
-footer a:hover{color:var(--accent)}
-
-@media (max-width:480px){
-  .row{flex-wrap:wrap;gap:2px}
-  .row .name{width:100%}
+.list .row .no{font-size:10px;letter-spacing:.14em;color:var(--dim);flex:none;width:36px}
+.list .row .name{font-family:var(--display);font-weight:800;font-size:15px;text-transform:uppercase;flex:none;width:180px}
+.list .row .desc{color:var(--dim);font-size:12px;flex:1;min-width:0}
+.list .row .go{color:var(--dim);font-size:13px;flex:none;transition:transform .12s ease,color .12s ease}
+.list .row:hover .name,.list .row:hover .go{color:var(--accent)}
+.list .row:hover .go{transform:translateX(3px)}
+@media(max-width:560px){
+  .list .row{flex-wrap:wrap;gap:2px}
+  .list .row .name{width:100%}
 }
+
+.empty{padding:20px;border-top:1px solid var(--ink);color:var(--dim);font-size:12px}
+.empty span{opacity:.8}
+
+.foot{display:flex;align-items:center;gap:12px;padding:9px 12px;flex-wrap:wrap}
+.foot .bc{height:18px;width:64px;flex:none;color:var(--ink)}
+.foot .c{font-size:10px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.foot .c.sp{margin-left:auto}
+.foot .c.sp a:hover{color:var(--accent)}
 </style>
 </head>
 <body>
-<main>
-  <a class="back" href="/">← stetsonblake.com</a>
-  <h1 class="wordmark">/friends</h1>
-  <p class="lede">A blogroll revival — people and sites I actually read and trust, not a follower count. See <a href="https://slashfriends.org">slashfriends.org</a> for the idea.</p>
+<div class="box">
 
-  <p class="grouplab">People &amp; sites</p>
-  <div class="list">
+  <header class="top">
+    <svg class="mk" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <rect x="6" y="6" width="20" height="20"/><path d="M13 12L9 16L13 20M19 12L23 16L19 20"/>
+    </svg>
+    <span class="code">SB · 2026</span>
+    <nav>
+      <a href="/">Home</a>
+    </nav>
+  </header>
+
+  <section class="head hair">
+    <h1>/Friends</h1>
+    <p class="cap">A blogroll revival</p>
+    <p class="lede">People and sites I actually read and trust — not a follower count. See <a href="https://slashfriends.org">slashfriends.org</a> for the idea.</p>
+  </section>
+
+  <section class="list hair">
     <!--
-      Add real entries here, e.g.:
-      <a class="row" href="https://example.com"><span class="name">Name</span><span class="desc">Why you're on this list</span><span class="go">Visit →</span></a>
+      Add real entries here, one row per friend, e.g.:
+      <a class="row" href="https://example.com"><span class="no">001</span><span class="name">Name</span><span class="desc">Why they're on this list</span><span class="go">↗</span></a>
     -->
-    <p class="empty">— list is empty, add a few friends here —</p>
-  </div>
+    <div class="empty">— list is empty, <span>add a few friends here</span> —</div>
+  </section>
 
-  <footer>© 2026 Stetson Blake · <a href="/">home</a></footer>
-</main>
+  <footer class="foot hair">
+    <svg class="bc" viewBox="0 0 64 18" fill="currentColor" aria-hidden="true"><rect x="0" width="2.5" height="18"/><rect x="4" width="1.2" height="18"/><rect x="7" width="3.5" height="18"/><rect x="12" width="1.2" height="18"/><rect x="15" width="2" height="18"/><rect x="19" width="4" height="18"/><rect x="25" width="1.2" height="18"/><rect x="28" width="2.5" height="18"/><rect x="33" width="3.5" height="18"/><rect x="38" width="1.2" height="18"/><rect x="41" width="2" height="18"/><rect x="45" width="1.2" height="18"/><rect x="48" width="3.5" height="18"/><rect x="53" width="2" height="18"/><rect x="57" width="1.2" height="18"/><rect x="60" width="3" height="18"/></svg>
+    <span class="c">© 2026 Stetson Blake</span>
+    <span class="c sp"><a href="/">home →</a></span>
+  </footer>
+
+</div>
 </body>
 </html>
